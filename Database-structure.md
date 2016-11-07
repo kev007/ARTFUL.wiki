@@ -5,10 +5,36 @@ CREATE TABLE words
 (
   id INTEGER PRIMARY KEY,
   w_id INTEGER,
-  word TEXT DEFAULT 'NULL',
-  freq INTEGER,
-  language TEXT DEFAULT 'NULL',
-  year TEXT,
+  word TEXT DEFAULT NULL,
+  language TEXT DEFAULT NULL,
+  located_in TEXT,
+  freq_1995 INTEGER DEFAULT NULL,
+  freq_1996 INTEGER DEFAULT NULL,
+  freq_1997 INTEGER DEFAULT NULL,
+  freq_1998 INTEGER DEFAULT NULL,
+  freq_1999 INTEGER DEFAULT NULL,
+  freq_2001 INTEGER DEFAULT NULL,
+  freq_2002 INTEGER DEFAULT NULL,
+  freq_2003 INTEGER DEFAULT NULL,
+  freq_2004 INTEGER DEFAULT NULL,
+  freq_2005 INTEGER DEFAULT NULL,
+  freq_2006 INTEGER DEFAULT NULL,
+  freq_2007 INTEGER DEFAULT NULL,
+  freq_2008 INTEGER DEFAULT NULL,
+  freq_2009 INTEGER DEFAULT NULL,
+  freq_2010 INTEGER DEFAULT NULL,
+  freq_2011 INTEGER DEFAULT NULL,
+  freq_2012 INTEGER DEFAULT NULL,
+  freq_2013 INTEGER DEFAULT NULL,
+  freq_2014 INTEGER DEFAULT NULL,
+  freq_2015 INTEGER DEFAULT NULL,
+  freq_2016 INTEGER DEFAULT NULL,
+  freq_2017 INTEGER DEFAULT NULL,
+  freq_2005_2007 INTEGER DEFAULT NULL,
+  freq_2005_2008 INTEGER DEFAULT NULL,
+  freq_2005_2009 INTEGER DEFAULT NULL,
+  freq_2005_2011 INTEGER DEFAULT NULL,
+  freq_2007_2009 INTEGER DEFAULT NULL,
   FOREIGN KEY (id) REFERENCES words (w_id) DEFERRABLE INITIALLY DEFERRED
 );
 ```
@@ -16,25 +42,23 @@ CREATE TABLE words
 Some sample data could look like this:
 
 ```
-+----+------+-------------+------+----------+-----------+
-| id | w_id | word        | freq | language | year      |
-+----+------+-------------+------+----------+-----------+
-|  1 |    1 | Frankreich  |  270 | deu      | 2015      |
-|  2 |    1 | France      |   38 | eng-eu   | 2014      |
-|  3 |    3 | England     |   87 | deu      | 2015      |
-|  4 |    4 | Deutschland |   88 | deu      | 2014      |
-|  5 |    4 | Germany     |   44 | eng-eu   | 2014      |
-|  6 |    4 | Germania    | 2388 | ita      | 2005-2009 |
-+----+------+-------------+------+----------+-----------+
+id          w_id        word        language    located_in  freq_1995   freq_1996   freq_1997   freq_1998   freq_1999   freq_2001   freq_2002   freq_2003   freq_2004   freq_2005   freq_2006   freq_2007   freq_2008   freq_2009   freq_2010   freq_2011   freq_2012   freq_2013   freq_2014   freq_2015   freq_2016   freq_2017   freq_2005_2007  freq_2005_2008  freq_2005_2009  freq_2005_2011  freq_2007_2009
+----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  --------------  --------------  --------------  --------------  --------------
+1           1           Frankreich  deu         France      270                                                                                                                                                                                                                                                                                                                                                   
+2           1           France      eng-eu      France      38                                                                                                                                                                                                                                                                                                                                                    
+3           3           England     deu         United Kin  87                                                                                                                                                                                                                                                                                                                                                    
+4           4           Deutschlan  deu         Germany     88                                                                                                                                                                                                                                                                                                                                                    
+5           4           Germany     eng-eu      Germany     44                                                                                                                                                                                                                                                                                                                                                    
+6           4           Germania    ita         Germany     2388                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
 ```
 
 Generated by the following statements:
 
 ```sql
-INSERT INTO words (id, w_id, word, language, freq, year) VALUES (NULL, 1, 'Frankreich', 'deu', 270, '2015');
-INSERT INTO words (id, w_id, word, language, freq, year) VALUES (NULL, 1, 'France', 'eng-eu', 38, '2014');
-INSERT INTO words (id, w_id, word, language, freq, year) VALUES (NULL, 3, 'England', 'deu', 87, '2015');
-INSERT INTO words (id, w_id, word, language, freq, year) VALUES (NULL, 4, 'Deutschland', 'deu', 88, '2014');
-INSERT INTO words (id, w_id, word, language, freq, year) VALUES (NULL, 4, 'Germany', 'eng-eu', 44, '2014');
-INSERT INTO words (id, w_id, word, language, freq, year) VALUES (NULL, 4, 'Germania', 'ita', 2388, '2005-2009');
+INSERT INTO words (id, w_id, word, language, freq_1995, located_in) VALUES (NULL, 1, 'Frankreich', 'deu', 270, 'France');
+INSERT INTO words (id, w_id, word, language, freq_1995, located_in) VALUES (NULL, 1, 'France', 'eng-eu', 38, 'France');
+INSERT INTO words (id, w_id, word, language, freq_1995, located_in) VALUES (NULL, 3, 'England', 'deu', 87, 'United Kingdom');
+INSERT INTO words (id, w_id, word, language, freq_1995, located_in) VALUES (NULL, 4, 'Deutschland', 'deu', 88, 'Germany');
+INSERT INTO words (id, w_id, word, language, freq_1995, located_in) VALUES (NULL, 4, 'Germany', 'eng-eu', 44, 'Germany');
+INSERT INTO words (id, w_id, word, language, freq_1995, located_in) VALUES (NULL, 4, 'Germania', 'ita', 2388, 'Germany');
 ```
