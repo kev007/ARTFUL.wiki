@@ -1,4 +1,0 @@
-Zur Bearbeitung der Problemstellung haben wir uns entschieden eine Webanwendung zu nutzen, da diese diverse Vorteile mit sich bringt. Die Anwendung kann sobald sie auf einem Server öffentlich zugänglich ist sehr komfortabel von einer Vielzahl von Nutzern ohne aufwändige Installation verwendet werden und ist so auch unabhängig vom jeweiligen Betriebssystem der Nutzer. Neue Versionen der Anwendung können auf einem Server deployed werden, ohne dass der Nutzer hierfür Updates installieren muss.
-
-
-Zur Darstellung der Erwähnungen der jeweiligen Ländern nutzen wir eine Choroplethenkarte, auf der je nach Häufigkeit der Erwähnungen die Länder eingefärbt werden. Wir haben uns für diese Methode entschieden, da hierbei die Unterschiede zwischen den Ländern leichter zu erkennen sind als mit der Darstellung durch unterschiedliche Pfeildicke. 
